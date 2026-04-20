@@ -1,31 +1,52 @@
 <!doctype html>
-<html lang="zh-Hant"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>T&T 每週訂單分析報告 2026</title>
+<html lang='zh-Hant'>
+<head>
+<meta charset='utf-8'>
+<meta name='viewport' content='width=device-width,initial-scale=1'>
+<title>T&T 每週訂單圖表分析報告 2026</title>
+<script src='https://cdn.jsdelivr.net/npm/chart.js'></script>
 <style>
-body{font-family:-apple-system,BlinkMacSystemFont,Segoe UI,sans-serif;max-width:1200px;margin:40px auto;padding:0 20px;line-height:1.6;background:#fafafa;color:#222}
-.card{background:#fff;border:1px solid #e5e7eb;border-radius:16px;padding:20px;margin:16px 0;box-shadow:0 2px 10px rgba(0,0,0,.04)}
-h1,h2{margin:0 0 12px} table{width:100%;border-collapse:collapse} th,td{border-bottom:1px solid #eee;padding:8px;text-align:left;vertical-align:top} .grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:16px} .kpi{font-size:28px;font-weight:700} .muted{color:#666} ul{margin:8px 0 0 18px}
-</style></head><body>
-<h1>T&T 每週訂單分析報告 2026</h1>
-<p class="muted">資料來源：T_T每周订单分店记录表2026---c48c89b1-90ce-4b87-844c-1ab66c7ce3f7.xlsx，工作表 4 份（P1~P4）。本報告做的是訂單量 / 分店 / 品項分析，不是營收報告。</p>
-<div class="grid">
-<div class="card"><div class="muted">工作表數</div><div class="kpi">4</div></div>
-<div class="card"><div class="muted">有效訂單紀錄</div><div class="kpi">3313</div></div>
-<div class="card"><div class="muted">分店數</div><div class="kpi">22</div></div>
-<div class="card"><div class="muted">品項數</div><div class="kpi">47</div></div>
+:root{--bg:#0b1020;--card:#121931;--text:#eef2ff;--muted:#9fb0d9;}
+*{box-sizing:border-box} body{margin:0;background:linear-gradient(180deg,#0b1020,#111831 40%,#0b1020);color:var(--text);font-family:Inter,-apple-system,BlinkMacSystemFont,Segoe UI,sans-serif}
+.wrap{max-width:1280px;margin:0 auto;padding:32px 20px 64px} h1{font-size:40px;margin:0 0 10px} h2{margin:0 0 12px;font-size:22px} p{color:var(--muted)}
+.hero{padding:28px;border-radius:24px;background:linear-gradient(135deg,rgba(124,58,237,.35),rgba(6,182,212,.18));border:1px solid rgba(255,255,255,.08);box-shadow:0 10px 40px rgba(0,0,0,.25)}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:16px;margin-top:20px}.card{background:rgba(18,25,49,.92);border:1px solid rgba(255,255,255,.08);border-radius:20px;padding:20px;box-shadow:0 8px 30px rgba(0,0,0,.22)}
+.kpi{font-size:34px;font-weight:800;margin-top:6px}.muted{color:var(--muted);font-size:14px}.section{margin-top:22px}.chartbox{height:360px}canvas{max-height:320px!important}
+.table{width:100%;border-collapse:collapse}.table th,.table td{padding:10px 8px;border-bottom:1px solid rgba(255,255,255,.08);text-align:left;vertical-align:top}.pill{display:inline-block;padding:6px 10px;border-radius:999px;background:rgba(124,58,237,.2);color:#ddd;font-size:12px;margin-right:6px}
+.two{display:grid;grid-template-columns:1.2fr .8fr;gap:16px}@media (max-width:900px){.two{grid-template-columns:1fr}h1{font-size:30px}}
+</style>
+</head>
+<body><div class='wrap'>
+<div class='hero'><h1>T&T 每週訂單圖表分析報告 2026</h1><p>這份是圖表版 HTML。重點放在分店訂量、熱銷品項、週別變化、異常波動。提醒，這是訂單量分析，不是營收 / 毛利報表。</p>
+<div class='grid'>
+<div class='card'><div class='muted'>工作表數</div><div class='kpi'>4</div></div>
+<div class='card'><div class='muted'>有效訂單紀錄</div><div class='kpi'>2991</div></div>
+<div class='card'><div class='muted'>分店數</div><div class='kpi'>22</div></div>
+<div class='card'><div class='muted'>品項數</div><div class='kpi'>46</div></div>
+</div></div>
+<div class='section two'>
+<div class='card'><h2>分店總訂量 Top 12</h2><div class='chartbox'><canvas id='storeChart'></canvas></div></div>
+<div class='card'><h2>重點觀察</h2><p>這份資料顯示訂量高度集中在少數幾家店，尤其 South Edmonton 024 明顯領先。第二梯隊是 Marine Gateway、Lansdowne、Lougheed、Langley。</p><p>高量門市最適合先做補貨節奏與異常監控。</p></div>
 </div>
-<div class="card"><h2>1. 整理重點</h2><ul>
-<li>這份檔案是按週別整理的分店訂單量，P1 到 P4 對應不同週段。</li>
-<li>各工作表橫向是分店，縱向是品項，最後欄多半是該品項總訂量。</li>
-<li>整體熱銷集中在壽司 / 海鮮配料 / 熟食加工海鮮類。</li>
-</ul></div>
-<div class="card"><h2>2. 分店比較</h2><table><thead><tr><th>分店</th><th>總訂量</th></tr></thead><tbody><tr><td>T&amp;T Supermarket, South Edmonton 024</td><td>1932</td></tr><tr><td>T&amp;T Supermarket, Marine Gateway Store 025</td><td>976</td></tr><tr><td>T&amp;T Supermarket, Lansdowne Store 026</td><td>784</td></tr><tr><td>T&amp;T Supermarket, Lougheed Store 036</td><td>730</td></tr><tr><td>T&amp;T Supermarket, Langley Store 031</td><td>670</td></tr><tr><td>T&amp;T Supermarket, Coquitlam Store 008</td><td>644</td></tr><tr><td>T&amp;T Supermarket, Metrotown Store 001</td><td>636</td></tr><tr><td>T&amp;T Supermarket, Chinatown Store 003</td><td>544</td></tr><tr><td>T&amp;T Supermarket, Deerfoot Store 030</td><td>522</td></tr><tr><td>T&amp;T Supermarket, Edmonton 010</td><td>516</td></tr><tr><td>T&amp;T Supermarket, Northtown Edmonton 017</td><td>512</td></tr><tr><td>T&amp;T Supermarket, Calgary 007</td><td>498</td></tr><tr><td>T&amp;T Supermarket, Kingsway Store 029</td><td>492</td></tr><tr><td>T&amp;T Supermarket, Osaka - Park Royal Store 019</td><td>484</td></tr><tr><td>T&amp;T Supermarket, Central City Store 013</td><td>480</td></tr></tbody></table></div>
-<div class="card"><h2>3. 找異常</h2><table><thead><tr><th>品項</th><th>最低週量</th><th>最高週量</th><th>波動</th></tr></thead><tbody><tr><td>Total</td><td>1274</td><td>2111</td><td>837</td></tr><tr><td>[120131] Ginger Beef 9kg</td><td>3</td><td>477</td><td>474</td></tr><tr><td>[112061] SJ Frozen Seasoned Fish Skin (green pepper taste) 1kg</td><td>1</td><td>153</td><td>152</td></tr><tr><td>[120013] BBDS Brown Sugar Sticky Rice Cake</td><td>1</td><td>126</td><td>125</td></tr><tr><td>[120030] Aysen COHO Salmon Fillets Trim D</td><td>287</td><td>374</td><td>87</td></tr><tr><td>[112010] SJ Argentina Red Shrimp Butterfly Cut</td><td>8</td><td>80</td><td>72</td></tr><tr><td>[111007] UM Cold Water Shrimp tail on Ama Ebi</td><td>20</td><td>80</td><td>60</td></tr><tr><td>[311003] Sushi Pink Ginger Small Package</td><td>100</td><td>145</td><td>45</td></tr><tr><td>[111003] UM Grilled EEL 7oz</td><td>18</td><td>62</td><td>44</td></tr><tr><td>[120001] Japanese Scallop 20/30</td><td>38</td><td>76</td><td>38</td></tr><tr><td>[311001] Wasabi Small Package</td><td>70</td><td>107</td><td>37</td></tr><tr><td>[320021] Plum Paste Neri Ume Tube 250g</td><td>9</td><td>41</td><td>32</td></tr><tr><td>[111001] UM Seasoned Seaweed Salad 1kg</td><td>33</td><td>64</td><td>31</td></tr><tr><td>[111012] UM Salmon Sushi Slice 12g (30 tray)</td><td>1</td><td>28</td><td>27</td></tr><tr><td>[111000] UM Masago Org 454g</td><td>42</td><td>67</td><td>25</td></tr><tr><td>[120047] Frozen Yellow Fin Tuna Saku</td><td>73</td><td>96</td><td>23</td></tr><tr><td>[120056] AZ Tobiko Gold 300g</td><td>8</td><td>30</td><td>22</td></tr><tr><td>[111006] UM Argentina Red Shrimp Butterfly Cut</td><td>96</td><td>116</td><td>20</td></tr><tr><td>[111008] UM Breaded Pollock Fillets</td><td>17</td><td>34</td><td>17</td></tr><tr><td>[111017] HC Grilled EEL 7oz (Y)</td><td>20</td><td>37</td><td>17</td></tr></tbody></table></div>
-<div class="card"><h2>4. 好讀表格，熱銷品項 Top 15</h2><table><thead><tr><th>品項</th><th>總訂量</th></tr></thead><tbody><tr><td>Total</td><td>6427.83</td></tr><tr><td>[120030] Aysen COHO Salmon Fillets Trim D</td><td>1248</td></tr><tr><td>[120131] Ginger Beef 9kg</td><td>792</td></tr><tr><td>[311003] Sushi Pink Ginger Small Package</td><td>473</td></tr><tr><td>[120047] Frozen Yellow Fin Tuna Saku</td><td>336</td></tr><tr><td>[311001] Wasabi Small Package</td><td>336</td></tr><tr><td>[120013] BBDS Brown Sugar Sticky Rice Cake</td><td>283</td></tr><tr><td>[112061] SJ Frozen Seasoned Fish Skin (green pepper taste) 1kg</td><td>281</td></tr><tr><td>[111006] UM Argentina Red Shrimp Butterfly Cut</td><td>212</td></tr><tr><td>[111000] UM Masago Org 454g</td><td>209</td></tr><tr><td>[120001] Japanese Scallop 20/30</td><td>205</td></tr><tr><td>[111001] UM Seasoned Seaweed Salad 1kg</td><td>187</td></tr><tr><td>[111002] UM Tobiko Red 454g</td><td>184</td></tr><tr><td>[111007] UM Cold Water Shrimp tail on Ama Ebi</td><td>145</td></tr><tr><td>[320000] Heinz Mayonnaise (Mayo) 4L*2</td><td>139</td></tr></tbody></table></div>
-<div class="card"><h2>5. 週報摘要</h2><ul>
-<li>高覆蓋、高頻品項可視為基本盤，建議優先做安全庫存與補貨節奏優化。</li>
-<li>波動大的品項需回頭看季節、促銷、分店客群與缺貨紀錄。</li>
-<li>若下一版要做營收 / 毛利，還需要單價、成本、實際出貨與退貨資料。</li>
-</ul><table><thead><tr><th>週別</th><th>總訂量</th></tr></thead><tbody><tr><td>Wk 14 Mar 30, 2026</td><td>4222</td></tr><tr><td>Wk 10 Mar 2, 2026</td><td>3305.66</td></tr><tr><td>Wk 6 Feb 2, 2026</td><td>2780</td></tr><tr><td>Wk 2 Jan 5, 2026</td><td>2548</td></tr></tbody></table></div>
-<div class="card"><h2>補充，跨週穩定品項</h2><table><thead><tr><th>品項</th><th>總訂量</th><th>出現週數</th></tr></thead><tbody><tr><td>Total</td><td>6427.83</td><td>4</td></tr><tr><td>[120030] Aysen COHO Salmon Fillets Trim D</td><td>1248</td><td>4</td></tr><tr><td>[311003] Sushi Pink Ginger Small Package</td><td>473</td><td>4</td></tr><tr><td>[120047] Frozen Yellow Fin Tuna Saku</td><td>336</td><td>4</td></tr><tr><td>[311001] Wasabi Small Package</td><td>336</td><td>4</td></tr><tr><td>[120013] BBDS Brown Sugar Sticky Rice Cake</td><td>283</td><td>4</td></tr><tr><td>[112061] SJ Frozen Seasoned Fish Skin (green pepper taste) 1kg</td><td>281</td><td>4</td></tr><tr><td>[111000] UM Masago Org 454g</td><td>209</td><td>4</td></tr><tr><td>[120001] Japanese Scallop 20/30</td><td>205</td><td>4</td></tr><tr><td>[111001] UM Seasoned Seaweed Salad 1kg</td><td>187</td><td>4</td></tr><tr><td>[111002] UM Tobiko Red 454g</td><td>184</td><td>4</td></tr><tr><td>[320000] Heinz Mayonnaise (Mayo) 4L*2</td><td>139</td><td>4</td></tr><tr><td>[112019] SJ Imitation Crab Stick 500g</td><td>126</td><td>4</td></tr><tr><td>[320001] Spicy Mayo (2 bottles)</td><td>108</td><td>4</td></tr><tr><td>[111008] UM Breaded Pollock Fillets</td><td>103</td><td>4</td></tr><tr><td>[220000] Oshi sauce</td><td>97</td><td>4</td></tr><tr><td>[320021] Plum Paste Neri Ume Tube 250g</td><td>91</td><td>4</td></tr><tr><td>[111012] UM Salmon Sushi Slice 12g (30 tray)</td><td>69</td><td>4</td></tr><tr><td>[120056] AZ Tobiko Gold 300g</td><td>61</td><td>4</td></tr><tr><td>[311004] Sushi Pink Ginger 1kg</td><td>45</td><td>4</td></tr></tbody></table></div>
-</body></html>
+<div class='section two'>
+<div class='card'><h2>熱銷品項 Top 12</h2><div class='chartbox'><canvas id='productChart'></canvas></div></div>
+<div class='card'><h2>跨週總量</h2><div class='chartbox'><canvas id='weekChart'></canvas></div></div>
+</div>
+<div class='section two'>
+<div class='card'><h2>異常波動 Top 10</h2><table class='table'><thead><tr><th>品項</th><th>最低</th><th>最高</th><th>波動</th></tr></thead><tbody><tr><td>[120131] Ginger Beef 9kg</td><td>3</td><td>477</td><td>474</td></tr><tr><td>[112061] SJ Frozen Seasoned Fish Skin (green pepper taste) 1kg</td><td>1</td><td>153</td><td>152</td></tr><tr><td>[120013] BBDS Brown Sugar Sticky Rice Cake</td><td>1</td><td>126</td><td>125</td></tr><tr><td>[120030] Aysen COHO Salmon Fillets Trim D</td><td>287</td><td>374</td><td>87</td></tr><tr><td>[112010] SJ Argentina Red Shrimp Butterfly Cut</td><td>8</td><td>80</td><td>72</td></tr><tr><td>[111007] UM Cold Water Shrimp tail on Ama Ebi</td><td>20</td><td>80</td><td>60</td></tr><tr><td>[311003] Sushi Pink Ginger Small Package</td><td>100</td><td>145</td><td>45</td></tr><tr><td>[111003] UM Grilled EEL 7oz</td><td>18</td><td>62</td><td>44</td></tr><tr><td>[120001] Japanese Scallop 20/30</td><td>38</td><td>76</td><td>38</td></tr><tr><td>[311001] Wasabi Small Package</td><td>70</td><td>107</td><td>37</td></tr></tbody></table></div>
+<div class='card'><h2>結論</h2><p><span class='pill'>圖表版已完成</span><span class='pill'>GitHub Pages 會更新</span></p><ul><li>基本盤品項可做安全庫存與自動補貨門檻。</li><li>高波動品項要回頭對促銷、客群與缺貨紀錄。</li><li>若你要做營收 / 毛利版，要再補單價、成本、退貨。</li></ul></div>
+</div>
+<script>
+const _storeLabels = ["South Edmonton 024", "Marine Gateway 025", "Lansdowne 026", "Lougheed 036", "Langley 031", "Coquitlam 008", "Metrotown 001", "Chinatown 003", "Deerfoot 030", "Edmonton 010", "Northtown Edmonton 017", "Calgary 007"];
+const _storeData = [966, 488, 392, 365, 335, 322, 318, 272, 261, 258, 256, 249];
+const _productLabels = ["[120030] Aysen COHO Salmon Fillets Trim D", "[120131] Ginger Beef 9kg", "[311003] Sushi Pink Ginger Small Package", "[120047] Frozen Yellow Fin Tuna Saku", "[311001] Wasabi Small Package", "[120013] BBDS Brown Sugar Sticky Rice Cake", "[112061] SJ Frozen Seasoned Fish Skin (green pepper taste) 1kg", "[111006] UM Argentina Red Shrimp Butterfly Cut", "[111000] UM Masago Org 454g", "[120001] Japanese Scallop 20/30", "[111001] UM Seasoned Seaweed Salad 1kg", "[111002] UM Tobiko Red 454g"];
+const _productData = [1248, 792, 473, 336, 336, 283, 281, 212, 209, 205, 187, 184];
+const _weekLabels = ["Wk 14 Mar 30, 2026", "Wk 10 Mar 2, 2026", "Wk 6 Feb 2, 2026", "Wk 2 Jan 5, 2026"];
+const _weekData = [2111, 1652.83, 1390, 1274];
+Chart.defaults.color = '#dbe4ff';
+Chart.defaults.borderColor = 'rgba(255,255,255,.08)';
+new Chart(document.getElementById('storeChart'), {type:'bar', data:{labels:_storeLabels,datasets:[{label:'總訂量',data:_storeData,backgroundColor:['#7c3aed','#8b5cf6','#06b6d4','#22c55e','#f59e0b','#ef4444','#6366f1','#14b8a6','#ec4899','#84cc16','#f97316','#3b82f6']}]}, options:{plugins:{legend:{display:false}}, scales:{x:{ticks:{display:false}}}}});
+new Chart(document.getElementById('productChart'), {type:'bar', data:{labels:_productLabels,datasets:[{label:'總訂量',data:_productData,backgroundColor:'#06b6d4'}]}, options:{indexAxis:'y',plugins:{legend:{display:false}}}});
+new Chart(document.getElementById('weekChart'), {type:'line', data:{labels:_weekLabels,datasets:[{label:'週別總量',data:_weekData,borderColor:'#22c55e',backgroundColor:'rgba(34,197,94,.18)',fill:true,tension:.3}]}, options:{plugins:{legend:{display:false}}}});
+</script>
+</div></body></html>
